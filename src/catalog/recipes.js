@@ -197,7 +197,7 @@ export const recipePacks=[
     "Vue",
     "vue,search,frontend",
     "Composition API filtering; assumes items is a prop.",
-    "<script setup>\nimport { computed, ref } from 'vue'\nconst props = defineProps({ items: { type: Array, required: true } })\nconst query = ref('')\nconst filtered = computed(() => props.items.filter(i => i.title.toLowerCase().includes(query.value.trim().toLowerCase())))\n</script>\n<template>\n  <label>Search <input v-model=\"query\"></label>\n  <ul><li v-for=\"item in filtered\" :key=\"item.id\">{{ item.title }}</li></ul>\n</template>"
+    "<script setup>\nimport { computed, ref } from 'vue'\nconst props = defineProps({ items: { type: Array, required: true } })\nconst query = ref('')\nconst filtered = computed(() => props.items.filter(i => i.title.toLowerCase().includes(query.value.trim().toLowerCase())))\n</script>\n<template>\n  <label>Search <input v-model=\"query\"></label>\n  <ul><li v-for=\"item in filtered\" :key=\"item.id\" v-text=\"item.title\"></li></ul>\n</template>"
    ],
    [
     "Python atomic JSON write",
