@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vercel/
+.env*
+*.keystore
+*.jks
+.DS_Store
+android/
+ios/

@@ -1,0 +1,37 @@
+{
+  "name": "promptsnippets",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/offline.mjs",
+    "preview": "vite preview",
+    "test": "node --test",
+    "mobile:android": "npm run build && cap add android && cap sync android",
+    "mobile:ios": "npm run build && cap add ios && cap sync ios",
+    "mobile:sync": "npm run build && cap sync"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@capacitor-community/sqlite": "^7.0.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/share": "^7.0.0",
+    "@uiw/react-codemirror": "^4.23.0",
+    "@codemirror/language-data": "^6.5.1",
+    "@codemirror/theme-one-dark": "^6.1.2",
+    "lucide-react": "^0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "vite": "^6.4.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
