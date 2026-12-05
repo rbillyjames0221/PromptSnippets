@@ -1,0 +1,12 @@
+// Original catalog templates; references are reading links, not copied skills.
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+export function pack(id,title,description,sources,rows,mode='engineering'){
+ const entries=rows.map(([name,tags,task,output,extra=''])=>{
+  const role=mode==='website'?'You are the design lead and full-stack implementation engineer. Build a complete website for {{project}}.':mode==='design'?'You are a senior product designer and frontend engineer. Work on {{project}}.':'You are a senior engineer responsible for {{project}}.';
+  const context=mode==='website'?'Audience and real content: {{audience_and_content}}\nStack and constraints: {{stack_and_constraints}}':'Current project, users, environment and constraints: {{context}}';
+  const quality=mode==='website'?'Identify the primary journey and content inventory before coding. Use a visual language tied to the subject, not default card grids, glowing gradients, or invented statistics. Preserve supplied brand assets. Include accessible navigation, mobile layouts, real content or clearly labeled placeholders, keyboard/touch interactions, loading/empty/error states and reduced motion.':mode==='design'?'Inspect the running product and shared primitives when available. Preserve working behavior and brand; distinguish observed findings from assumptions. Test keyboard, touch, narrow/wide layouts, zoom, and accessibility. Never fabricate evidence.':'Inspect existing code, dependency versions, contracts and tests. Prefer incremental reversible changes; preserve data, contracts and security boundaries. Never invent APIs, credentials, results or completion claims.';
+  return {id:id+'-'+slug(name),title:name,pack:id,kind:'Prompt',language:'Markdown',tags:tags.split(',').map(t=>t.trim()),description:task,body:[role,'## Context\n'+context,'## Assignment\n'+task,extra&&'## Constraints\n'+extra,'## Quality bar\n'+quality,'## Deliverables\n'+output,'## Verification\nProvide exact implementation or evidence, run relevant checks when available, list remaining risks and distinguish tested results from unverified work.'].filter(Boolean).join('\n\n')};
+ });
+ return {id,title,description,sources,entries};
+}
+export function snippets(id,title,description,sources,rows){return {id,title,description,sources,entries:rows.map(([name,kind,language,tags,description,body])=>({id:id+'-'+slug(name),title:name,pack:id,kind,language,tags:tags.split(',').map(t=>t.trim()),description,body}))}}
